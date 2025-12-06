@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}My Forums - Forum Generator{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{{ url_for('index') }}">Home</a> &gt; 
+    <span>My Forums</span>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="forum-header-section">
+    <div class="forum-title">
+        <h2>My Forums</h2>
+        <div class="forum-stats-small">
+            <span>Drafts: <span id="draft-count">0</span></span> | 
+            <span>Published: <span id="published-count">0</span></span>
+        </div>
+    </div>
+    <div class="forum-actions">
+        <a href="/createforum" class="btn btn-primary">Create New Forum</a>
+    </div>
+</div>
+
+<div class="thread-list-container">
+    <div class="thread-filters">
+        <a href="#" class="filter-tab active" data-filter="all">All</a>
+        <a href="#" class="filter-tab" data-filter="draft">Drafts</a>
+        <a href="#" class="filter-tab" data-filter="published">Published</a>
+    </div>
+
+    <table class="thread-table">
+        <thead>
+            <tr>
+                <th class="col-icon"></th>
+                <th class="col-title">Forum Title</th>
+                <th class="col-author">Characters</th>
+                <th class="col-replies">Posts</th>
+                <th class="col-status">Status</th>
+                <th class="col-last">Created</th>
+                <th class="col-actions">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="forums-table-body">
+            <tr>
+                <td colspan="7" class="empty-table-cell">
+                    No forums created yet. <a href="/createforum">Create your first forum</a> to get started!
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <span id="pagination-info">0 forums</span>
+    </div>
+</div>
+{% endblock %}

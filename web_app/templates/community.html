@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Community - Forum Generator{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{{ url_for('index') }}">Home</a> &gt; 
+    <span>Community</span>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="forum-header-section">
+    <div class="forum-title">
+        <h2>Community</h2>
+        <div class="forum-stats-small">
+            <span>Published Forums: <span id="published-count">0</span></span>
+        </div>
+    </div>
+    <div class="forum-actions">
+        <a href="/createforum" class="btn btn-primary">Create New Forum</a>
+    </div>
+</div>
+
+<div class="thread-list-container">
+    <div class="thread-filters">
+        <span class="filter-active">All Published Forums</span>
+    </div>
+
+    <table class="thread-table">
+        <thead>
+            <tr>
+                <th class="col-icon"></th>
+                <th class="col-title">Forum Title</th>
+                <th class="col-author">Characters</th>
+                <th class="col-replies">Posts</th>
+                <th class="col-last">Published</th>
+            </tr>
+        </thead>
+        <tbody id="forums-table-body">
+            <tr>
+                <td colspan="5" class="empty-table-cell">
+                    No published forums yet. Be the first to publish a forum!
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <span id="pagination-info">0 forums</span>
+    </div>
+</div>
+
+{% endblock %}
+
