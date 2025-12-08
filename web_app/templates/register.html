@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Register • PolyPaper{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+
+<section class="auth-hero">
+    <div class="auth-hero-text">
+        <h1>Welcome to Polypaper - Register an Account</h1>
+        <!-- We will change this text later once its all set up -->
+        <p class="auth-subtitle">Practice your prediction market trading!</p>
+
+        <ul class="auth-benefits">
+            <li>Track a simulated balance and open positions across sessions.</li>
+            <li>Save and document your trades</li>
+            <li>Analyze your returns</li>
+            <li>Can Add More Later</li>
+        </ul>
+    </div>
+
+    <!-- Right column holds actual registration form that posts back here. -->
+     <div class="card auth-card">
+        <div class="card-header auth-header">
+            <span class="card-title">Register</span>
+        </div>
+
+        <!-- Form posts to /register so we can validate and write to mongodb-->
+        <form class ="auth-form" method="post" action="{{ url_for('register') }}">
+            <label class="form-field">
+                <span class="field-label">Email</span>
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+
+            <label class="form-field">
+                <span class="field-label">Username</span>
+                <input type="text" name="username" placeholder="username" required>
+            </label>
+
+            <label class="form-field">
+                <span class="field-label">Password</span>
+                <input type="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+            </label>
+
+            <label class="form-field">
+                <span class="field-label">Confirm password</span>
+                <input type="password" name="confirm_password" placeholder="Retype your password" minlength="8" required>
+            </label>
+            
+            <button class="btn-primary" type="submit">Create account</button>
+
+            <p class="auth-meta">Already registered? <a href="{{ url_for('login') }}">Log in</a>.</p>
+        </form>
+     </div>
+</section>
+
+</div>
+
+{% endblock %}
