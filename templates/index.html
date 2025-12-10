@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section class="discover">
+  <div class="section-heading section-heading--row">
+    <div>
+      <h2>Recommended for you</h2>
+      <p>Jobs that best fit your current preference profile.</p>
+    </div>
+    {% if current_user.is_authenticated %}
+    <a class="section-heading__link" href="{{ url_for('preferences') }}">
+      Adjust preferences →
+    </a>
+    {% endif %}
+  </div>
+  <div class="cards cards--recommendations">
+    {% for job in recommendations %}
+    <article
+      class="card"
+      data-company="{{ job.company|default('') }}"
+      data-location="{{ job.location|default('') }}"
+      data-type="{{ job.type|default('') }}"
+      data-tags="{{ job.tags|join(',') if job.tags else '' }}"
+    >
+      <a
+        class="card__overlay-link"
+        href="{{ url_for('job_detail', company_slug=job.company_slug, identifier=job.identifier, ) }}"
+        aria-label="View details for {{ job.title }}"
+      ></a>
+
+      {% if current_user.is_authenticated %}
+      <button 
+        class="card__favorite {% if job.is_favorited %}card__favorite--active{% endif %}" 
+        type="button" 
+        aria-label="Favorite job"
+        data-company-slug="{{ job.company_slug }}"
+        data-identifier="{{ job.identifier }}"
+      >{% if job.is_favorited %}♥{% else %}♡{% endif %}</button>
+      {% endif %}
+
+      <div class="card__meta">
+        {% if job.match_score is defined %}
+        <span class="tag">Match {{ job.match_score }}%</span>
+        {% endif %}
+        {% if job.company %}
+        <span class="tag tag--secondary">{{ job.company }}</span>
+        {% endif %}
+      </div>
+      <h3>{{ job.title }}</h3>
+      <p class="card__summary">
+        {{ job.summary or 'High-signal listing from ' ~ (job.company or 'our partners') }}
+      </p>
+      {% if job.location %}
+      <p class="card__location">{{ job.location }}</p>
+      {% endif %}
+      {% if job.tags %}
+      <div class="tag-group">
+        {% for tag in job.tags %}
+        <span class="tag tag--pill">{{ tag }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="card__footer">
+        {% if job.type %}
+        <span class="tag tag--soft">{{ job.type }}</span>
+        {% endif %}
+        {% if job.posted %}
+        <span class="card__posted">Posted {{ job.posted }}</span>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="trending">
+  <div class="section-heading section-heading--row">
+    <div>
+      <h2>Trending now</h2>
+      <p>Freshly scraped roles with strong activity.</p>
+    </div>
+  </div>
+  <div class="trending__rail">
+    {% for job in trending_jobs %}
+    <article
+      class="card card--trending"
+      data-company="{{ job.company|default('') }}"
+      data-location="{{ job.location|default('') }}"
+      data-type="{{ job.type|default('') }}"
+      data-tags="{{ job.tags|join(',') if job.tags else '' }}"
+    >
+      <a
+        class="card__overlay-link"
+        href="{{ url_for('job_detail', company_slug=job.company_slug, identifier=job.identifier, ) }}"
+        aria-label="View details for {{ job.title }}"
+      ></a>
+
+      <div class="card__meta">
+        {% if job.company %}
+        <span class="tag tag--secondary">{{ job.company }}</span>
+        {% endif %}
+        {% if job.posted %}
+        <span class="tag">{{ job.posted }}</span>
+        {% endif %}
+      </div>
+
+      <h3>{{ job.title }}</h3>
+      {% if job.location %}
+      <p class="card__location">{{ job.location }}</p>
+      {% endif %}
+      <div class="card__footer">
+        {% if job.type %}
+        <span class="tag tag--soft">{{ job.type }}</span>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="board">
+  <div class="section-heading section-heading--row">
+    <div>
+      <h2>Live job board</h2>
+      <p>Fresh roles streaming in from all scrapers.</p>
+    </div>
+    <a
+      class="section-heading__link"
+      href="{{ url_for('jobs') }}"
+    >
+      View all {{ total_live_jobs }} jobs →
+    </a>
+  </div>
+
+  <div class="cards cards--board" id="job-board-cards">
+  {% for job in job_board_preview %}
+    <article
+      class="card card--board"
+      data-company="{{ job.company|default('') }}"
+      data-location="{{ job.location|default('') }}"
+      data-type="{{ job.type|default('') }}"
+      data-tags="{{ job.tags|join(',') if job.tags else '' }}"
+      data-match="{{ job.match_score|default(0) }}"
+      data-remote="{{ 'true' if 'remote' in job.location|lower else 'false' }}"
+    >
+      <a
+        class="card__overlay-link"
+        href="{{ url_for('job_detail', company_slug=job.company_slug, identifier=job.identifier) }}"
+        aria-label="View details for {{ job.title }}"
+      ></a>
+
+      {% if current_user.is_authenticated %}
+      <button 
+        class="card__favorite {% if job.is_favorited %}card__favorite--active{% endif %}" 
+        type="button" 
+        aria-label="Favorite job"
+        data-company-slug="{{ job.company_slug }}"
+        data-identifier="{{ job.identifier }}"
+      >{% if job.is_favorited %}♥{% else %}♡{% endif %}</button>
+      {% endif %}
+
+      <header class="card__header">
+        <div>
+          <h3>{{ job.title }}</h3>
+          {% if job.company %}
+          <p class="card__company">{{ job.company }}</p>
+          {% endif %}
+        </div>
+        {% if job.posted %}
+        <span class="tag tag--secondary">{{ job.posted }}</span>
+        {% endif %}
+      </header>
+
+      <p class="card__summary">
+        {{ job.summary or 'Full description available on the source site.' }}
+      </p>
+
+      {% if job.location %}
+      <p class="card__location">{{ job.location }}</p>
+      {% endif %}
+
+      {% if job.tags %}
+      <div class="tag-group">
+        {% for tag in job.tags %}
+        <span class="tag tag--pill">{{ tag }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="card__footer">
+        {% if job.type %}
+        <span class="tag tag--soft">{{ job.type }}</span>
+        {% endif %}
+        {% if job.match_score is defined %}
+        <span class="card__posted">Match {{ job.match_score }}%</span>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
